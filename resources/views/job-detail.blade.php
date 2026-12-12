@@ -1,22 +1,17 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Job Details</title>
-</head>
-<body>
+@extends('layouts.app')
 
-    <h1>{{$job ['title']}}</h1>
-    <p>Job ID: {{$job ['id']}}</p>
-    <p>Company: {{$job ['company'] }}</p>
-    <p>Salary: {{$job ['salary']}}</p>
+@section('title', $job['title'])
 
+@section('content')
 
-    
+    <h1>{{ $job['title'] }}</h1>
 
-    <a href ="/jobs"> Go back to jobs</a>
+    <p>Job ID: {{ $job['id'] }}</p>
 
+    <p>Company: {{ $job['company'] }}</p>
 
-</body>
-</html>
+    <p>Salary: ${{ $job['salary'] }}</p>
+
+    <a href="/jobs">Back to Jobs</a>
+
+@endsection
