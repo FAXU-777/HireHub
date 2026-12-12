@@ -1,6 +1,8 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\JobController;
+
 
 $companies = [
     [
@@ -23,47 +25,16 @@ $companies = [
     ],
 ];
 
-$jobs = [
-    [
-        'id' => 1,
-        'title' => 'Software Developer',
-        'company' => 'Google',
-        'salary' => 5000,
-    ],
-    [
-        'id' => 2,
-        'title' => 'Data Analyst',
-        'company' => 'Facebook',
-        'salary' => 4000,
-    ],
-    [
-        'id' => 3,
-        'title' => 'Project Manager',
-        'company' => 'Amazon',
-        'salary' => 6000,
-    ],
-];
-
 Route::get('/', function () {
     return view('home');
 });
 
-Route::get('/jobs', function () use ($jobs) {
+Route::get('/jobs', [JobController::class, 'index']);
 
-    return view('jobs', ['jobs' => $jobs]);
-});
+Route::get('/jobs/{id}', [JobController::class, 'show'])
+ ->whereNumber('id');
 
-Route::get('/jobs/{id}', function ($id) use ($jobs) {
 
-    foreach ($jobs as $job) {
-        if ($job['id'] == $id) {
-            return view('job-detail', ['job' => $job]);
-        }
-    }
-
-    abort(404);
-
-})->whereNumber('id');
 
 Route::get('/companies', function () use ($companies) {
     return view('companies', ['companies' => $companies]);
