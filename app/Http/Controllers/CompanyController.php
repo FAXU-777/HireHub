@@ -1,42 +1,22 @@
 <?php
 
 namespace App\Http\Controllers;
+use App\Models\Company;
 
-class CompanyController extends Controller
-{
-    private $companies = [
-        [
-            'id' => 1,
-            'name' => 'Exadel',
-            'location' => 'Georgia',
-            'industry' => 'Software Development',
-        ],
-        [
-            'id' => 2,
-            'name' => 'Google',
-            'location' => 'USA',
-            'industry' => 'Technology',
-        ],
-        [
-            'id' => 3,
-            'name' => 'Amazon',
-            'location' => 'USA',
-            'industry' => 'E-commerce',
-        ],
-    ];
+
+class CompanyController extends Controller{
 
     public function index()
     {
-        return view('companies', ['companies' => $this->companies]);
+        $companies = Company::all();
+        return view('companies', ['companies' => $companies]);
     }
 
     public function show($id)
     {
-        foreach ($this->companies as $company) {
-            if ($company['id'] == $id) {
-                return view('company-detail', ['company' => $company]);
-            }
-        }
-        abort(404);
+        $company = Company::findOrFail($id);
+
+        return view('company-detail', ['company' => $company]);
     }
+
 }
