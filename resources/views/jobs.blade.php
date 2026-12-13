@@ -8,15 +8,17 @@
 
     @foreach ($jobs as $job)
 
-        <h2>{{ $job['title'] }}</h2>
+        <div>
+            <h2>
+                <a href="/jobs/{{ $job->id }}">
+                    {{ $job->title }}
+                </a>
+            </h2>
 
-        <p>Company: {{ $job['company'] }}</p>
+            <p>Company: {{ $job->company->name }}</p>
 
-        <p>Salary: ${{ $job['salary'] }}</p>
-
-        <a href="/jobs/{{ $job['id'] }}">
-            View Details
-        </a>
+            <p>Salary: {{ $job->salary }}</p>
+        </div>
 
         <hr>
 

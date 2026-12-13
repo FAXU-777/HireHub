@@ -11,4 +11,9 @@ class Company extends Model
         'location',
         'industry',
     ];
+
+     public function jobListings()
+    {
+        return $this->hasMany(JobListing::class);
+    }
 }

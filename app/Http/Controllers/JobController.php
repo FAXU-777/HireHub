@@ -2,41 +2,21 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\JobListing;
+
 class JobController extends Controller
 {
-    private $jobs = [
-        [
-            'id' => 1,
-            'title' => 'Software Developer',
-            'company' => 'Google',
-            'salary' => 5000,
-        ],
-        [
-            'id' => 2,
-            'title' => 'Data Analyst',
-            'company' => 'Facebook',
-            'salary' => 4000,
-        ],
-        [
-            'id' => 3,
-            'title' => 'Project Manager',
-            'company' => 'Amazon',
-            'salary' => 6000,
-        ],
-    ];
-
     public function index()
     {
-        return view('jobs', ['jobs' => $this->jobs]);
+        $jobs = JobListing::with('company')->get();
+
+        return view('jobs', ['jobs' => $jobs]);
     }
 
     public function show($id)
     {
-        foreach ($this->jobs as $job) {
-            if ($job['id'] == $id) {
-                return view('job-detail', ['job' => $job]);
-            }
-        }
-        abort(404);
+        $job = JobListing::with('company')->findOrFail($id);
+
+        return view('job-detail', ['job' => $job]);
     }
 }

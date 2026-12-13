@@ -1,16 +1,23 @@
 @extends('layouts.app')
 
-@section('title', $job['title'])
+@section('title', $job->title)
 
 @section('content')
 
-    <h1>{{ $job['title'] }}</h1>
+    <h1>{{ $job->title }}</h1>
 
-    <p>Job ID: {{ $job['id'] }}</p>
+    <p>
+        Company:
+        <a href="/companies/{{ $job->company->id }}">
+            {{ $job->company->name }}
+        </a>
+    </p>
 
-    <p>Company: {{ $job['company'] }}</p>
+    <p>Salary: {{ $job->salary }}</p>
 
-    <p>Salary: ${{ $job['salary'] }}</p>
+    <h2>Job Description</h2>
+
+    <p>{{ $job->description }}</p>
 
     <a href="/jobs">Back to Jobs</a>
 
