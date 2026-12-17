@@ -11,6 +11,8 @@
         <a href="/companies/{{ $job->company->id }}">
             {{ $job->company->name }}
         </a>
+
+        <a href="/jobs/{{ $job->id }}/edit">Edit Job</a>
     </p>
 
     <p>Salary: {{ $job->salary }}</p>

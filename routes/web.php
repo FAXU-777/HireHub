@@ -18,6 +18,12 @@ Route :: post('/jobs' , [JobController::class, 'store']);
 Route::get('/jobs/{id}', [JobController::class, 'show'])
     ->whereNumber('id');
 
+Route::get('/jobs/{id}/edit', [JobController::class, 'edit'])
+    ->whereNumber('id');
+    
+Route::put('/jobs/{id}', [JobController::class, 'update'])
+    ->whereNumber('id');
+
 
 
 

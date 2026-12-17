@@ -43,4 +43,34 @@ class JobController extends Controller
 
     return redirect('/jobs');
 }
+
+
+    public function edit($id){
+
+    $job = JobListing::findOrFail($id);
+
+    $companies = Company::all();
+
+    return view('job-edit', [
+        'job' => $job,
+        'companies' => $companies
+    ]);
+
+    }
+
+    public function update(Request $request, $id)
+{
+    $job = JobListing::findOrFail($id);
+
+    $validated = $request->validate([
+        'title' => 'required|string|max:255',
+        'company_id' => 'required|exists:companies,id',
+        'description' => 'required|string',
+        'salary' => 'required|numeric|min:0|max:99999999.99',
+    ]);
+
+    $job->update($validated);
+
+    return redirect('/jobs/' . $job->id);
+}
 }
