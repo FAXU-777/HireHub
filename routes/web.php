@@ -33,3 +33,8 @@ Route::delete('/jobs/{id}', [JobController::class, 'destroy'])
 Route::get('/companies', [CompanyController::class, 'index']);
 
 Route::get('/companies/{id}', [CompanyController::class, 'show'])->whereNumber('id');
+
+Route::get('/companies/create', [CompanyController::class, 'create']);
+
+Route::post('/companies', [CompanyController::class, 'store']);
+
