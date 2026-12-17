@@ -6,6 +6,8 @@
 
     <h1>Available Jobs</h1>
 
+    <a href="/jobs/create">+ Create Job</a>
+
     @foreach ($jobs as $job)
 
         <div>
