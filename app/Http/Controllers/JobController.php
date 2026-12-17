@@ -73,4 +73,14 @@ class JobController extends Controller
 
     return redirect('/jobs/' . $job->id);
 }
+
+public function destroy($id)
+{
+    $job = JobListing::findOrFail($id);
+
+    $job->delete();
+
+    return redirect('/jobs')
+        ->with('success', 'Job deleted successfully.');
+}
 }

@@ -20,10 +20,12 @@ Route::get('/jobs/{id}', [JobController::class, 'show'])
 
 Route::get('/jobs/{id}/edit', [JobController::class, 'edit'])
     ->whereNumber('id');
-    
+
 Route::put('/jobs/{id}', [JobController::class, 'update'])
     ->whereNumber('id');
 
+Route::delete('/jobs/{id}', [JobController::class, 'destroy'])
+    ->whereNumber('id');
 
 
 
